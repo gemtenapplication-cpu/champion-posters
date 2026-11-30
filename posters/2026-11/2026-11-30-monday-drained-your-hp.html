@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Orbitron;font-weight:900;src:url(../../node_modules/@fontsource/orbitron/files/orbitron-latin-900-normal.woff2)}
+@font-face{font-family:Orbitron;font-weight:700;src:url(../../node_modules/@fontsource/orbitron/files/orbitron-latin-700-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(../../node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(../../node_modules/@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden}
+.p{position:relative;width:1080px;height:1350px;background:linear-gradient(170deg,#FFFFFF 0%,#F4F8FF 55%,#DCEBFF 100%);font-family:Rajdhani,sans-serif;color:#0B0B0C;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#2B83F622 2px,transparent 2px);background-size:36px 36px}
+.logo{position:absolute;top:58px;left:80px;width:400px}
+.tag{position:absolute;top:74px;right:70px;font-family:Orbitron;font-weight:700;font-size:18px;letter-spacing:5px;color:#fff;background:#2B83F6;border-radius:40px;padding:11px 22px}
+.kick{position:absolute;top:196px;left:80px;font-family:Orbitron;font-weight:700;font-size:21px;letter-spacing:7px;color:#1F6FE5}
+h1{position:absolute;top:234px;left:76px;font-family:Orbitron;font-weight:900;font-size:80px;line-height:1.06}
+h1 span{color:#2B83F6}
+.sub{position:absolute;top:430px;left:82px;font-weight:700;font-size:31px;color:#3a4a63}
+.sub b{color:#1F6FE5}
+
+/* HUD card */
+.hud{position:absolute;top:500px;left:80px;width:920px;height:236px;background:#fff;border:4px solid #BFDAFF;border-radius:28px;box-shadow:0 16px 32px #1F6FE51a;padding:26px 30px 0 220px}
+.av{position:absolute;top:26px;left:30px;width:162px;height:178px;border-radius:22px;background:linear-gradient(160deg,#4DA3FF,#1F6FE5);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.av svg{width:140px;height:150px}
+.lv{position:absolute;top:10px;left:10px;font-family:Orbitron;font-weight:900;font-size:14px;letter-spacing:2px;color:#1F6FE5;background:#fff;border-radius:20px;padding:5px 10px}
+.name{display:flex;justify-content:space-between;align-items:baseline}
+.name b{font-family:Orbitron;font-weight:900;font-size:28px;letter-spacing:2px}
+.name small{font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:3px;color:#7a8aa3}
+.bar{margin-top:16px}
+.bar .l{display:flex;justify-content:space-between;font-family:Orbitron;font-weight:700;font-size:15px;letter-spacing:3px;color:#3a4a63}
+.bar .l em{font-style:normal;color:#0B0B0C}
+.track{margin-top:7px;height:30px;border-radius:16px;background:#EAF2FF;border:3px solid #D6E6FF;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:12px}
+.seg{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 0,transparent 58px,#ffffffcc 58px,#ffffffcc 62px);background-size:62px 100%}
+.hp .fill{width:12%;background:linear-gradient(90deg,#0B0B0C,#3a4a63)}
+.xp .fill{width:68%;background:linear-gradient(90deg,#1F6FE5,#4DA3FF)}
+.warn{position:absolute;top:-22px;right:26px;font-family:Orbitron;font-weight:900;font-size:16px;letter-spacing:3px;color:#fff;background:#0B0B0C;border-radius:30px;padding:10px 18px}
+
+/* power ups */
+.ph{position:absolute;top:768px;left:82px;font-family:Orbitron;font-weight:900;font-size:21px;letter-spacing:5px;color:#1F6FE5}
+.ph small{font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:3px;color:#7a8aa3;margin-left:14px}
+.pu{position:absolute;top:808px;left:80px;width:920px;display:flex;gap:20px}
+.c{flex:1;height:226px;background:#fff;border:4px solid #BFDAFF;border-radius:26px;padding:20px 18px 0;text-align:center;box-shadow:0 14px 28px #1F6FE514;position:relative}
+.c .ic{width:82px;height:82px;margin:0 auto;border-radius:22px;background:#F4F8FF;border:2px solid #E3EEFF;display:flex;align-items:center;justify-content:center}
+.c .ic svg{width:54px;height:54px}
+.c b{display:block;font-family:Orbitron;font-weight:900;font-size:19px;letter-spacing:1px;margin-top:14px}
+.c p{font-weight:700;font-size:23px;line-height:1.12;color:#3a4a63;margin-top:6px}
+.c .plus{position:absolute;top:-18px;right:16px;font-family:Orbitron;font-weight:900;font-size:16px;color:#fff;background:#2B83F6;border-radius:20px;padding:6px 12px}
+
+/* save point */
+.save{position:absolute;top:1066px;left:80px;width:920px;height:112px;border-radius:26px;background:linear-gradient(90deg,#1F6FE5,#2B83F6 60%,#4DA3FF);color:#fff;display:flex;align-items:center;padding:0 30px;gap:22px;box-shadow:0 16px 30px #1F6FE533}
+.save svg{width:58px;height:58px;flex:none}
+.save .t small{display:block;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:4px;opacity:.85}
+.save .t b{display:block;font-weight:700;font-size:30px;line-height:1.1;margin-top:3px}
+.save .bk{margin-left:auto;text-align:right}
+.save .bk small{display:block;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:3px;opacity:.85}
+.save .bk b{display:block;font-family:Orbitron;font-weight:900;font-size:21px;margin-top:5px}
+
+.foot{position:absolute;top:1208px;left:80px;width:920px;display:flex;gap:20px}
+.f{flex:1;height:92px;background:#fff;border:3px dashed #9CC6FF;border-radius:22px;padding:14px 22px}
+.f small{display:block;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:4px;color:#1F6FE5}
+.f p{font-weight:700;font-size:23px;line-height:1.1;margin-top:5px;color:#0B0B0C}
+.f.c2{flex:1.25;border-style:solid;border-color:#2B83F6}
+</style></head>
+<body><div class="p">
+  <div class="dots"></div>
+  <img class="logo" src="../../brand/logo-color-on-light.png">
+  <div class="tag">MONDAY HUD</div>
+
+  <div class="kick">PLAYER STATUS &middot; START OF THE WEEK</div>
+  <h1>MONDAY<br><span>DRAINED YOUR HP?</span></h1>
+  <div class="sub">Homework first. Then <b>respawn</b> with your squad.</div>
+
+  <div class="hud">
+    <div class="warn">LOW HP!</div>
+    <div class="av">
+      <div class="lv">LV 1</div>
+      <svg viewBox="0 0 140 150"><circle cx="70" cy="56" r="30" fill="#fff"/><path d="M14 150c4-40 26-58 56-58s52 18 56 58z" fill="#fff"/><circle cx="60" cy="56" r="4" fill="#1F6FE5"/><circle cx="80" cy="56" r="4" fill="#1F6FE5"/><path d="M60 70q10 -5 20 0" stroke="#1F6FE5" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="name"><b>PLAYER: YOU</b><small>STATUS: AFTER CLASS</small></div>
+    <div class="bar hp"><div class="l"><span>HP &middot; ENERGY</span><em>12 / 100</em></div><div class="track"><div class="fill"></div><div class="seg"></div></div></div>
+    <div class="bar xp"><div class="l"><span>XP &middot; GAME SKILLS</span><em>READY TO LEVEL UP</em></div><div class="track"><div class="fill"></div><div class="seg"></div></div></div>
+  </div>
+
+  <div class="ph">POWER-UPS <small>PICK ONE TO RESTORE</small></div>
+  <div class="pu">
+    <div class="c"><div class="plus">+HP</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6FE5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <b>BIG SCREEN BOOST</b><p>2 PS5 stations on 55" screens</p></div>
+    <div class="c"><div class="plus">+HP</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6FE5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="11" rx="1.2"/><path d="M9 17.5h6M12 14v3.5"/><rect x="4" y="19" width="16" height="2.5" rx=".8"/></svg></div>
+      <b>FOCUS MODE</b><p>1 gaming PC with a 30" monitor</p></div>
+    <div class="c"><div class="plus">+HP</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6FE5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 20c.6-3.6 3-5.6 5.5-5.6s4.9 2 5.5 5.6M14 15c2.8-.6 6 .8 7 5"/></svg></div>
+      <b>CO-OP BUFF</b><p>Bring your Player 2. Play fair, say GG.</p></div>
+  </div>
+
+  <div class="save">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <div class="t"><small>SAVE POINT</small><b>IFIC Bank Building, 4th Floor<br>Ranir Bazar, Cumilla</b></div>
+    <div class="bk"><small>BOOK ONLINE</small><b>champion.gemten.com.bd</b></div>
+  </div>
+
+  <div class="foot">
+    <div class="f"><small>STATUS</small><p>Opening soon<br>Play + Connect + Win</p></div>
+    <div class="f c2"><small>COMMENT</small><p>What's your HP after today?<br>Drop a number from 0 to 100</p></div>
+  </div>
+</div></body></html>
